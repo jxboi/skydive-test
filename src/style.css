@@ -36,7 +36,6 @@ a {
 }
 button,
 nav,
-.search,
 .intro,
 .cats,
 .applied,
@@ -68,8 +67,7 @@ button:disabled {
   color: #969696;
   cursor: default;
 }
-:focus-visible,
-.search:focus-within {
+:focus-visible {
   outline: 3px solid #086845;
   outline-offset: 2px;
 }
@@ -94,54 +92,21 @@ nav {
   height: 84px;
   gap: clamp(18px, 2.5vw, 38px);
 }
+.logo {
+  gap: 6px;
+}
 .logo span {
-  font-size: 26px;
   font-weight: 850;
-  color: white;
-  background: #151513;
-  letter-spacing: -1.25px;
-  padding: 3px 30px 4px 10px;
-  position: relative;
-  border-radius: 3px;
-  clip-path: polygon(
-    0 0,
-    calc(100% - 19px) 0,
-    100% 50%,
-    calc(100% - 19px) 100%,
-    0 100%
-  );
+  font-size: 29px;
+  letter-spacing: -1.65px;
 }
-.logo span:after {
-  content: "";
-  position: absolute;
-  right: 14px;
-  top: calc(50% - 3.5px);
-  width: 7px;
-  height: 7px;
-  background: var(--paper);
-  border-radius: 50%;
+.logo img {
+  width: 38px;
+  height: 36px;
+  transition: transform 0.32s var(--ease);
 }
-.search {
-  margin: auto;
-  flex: 1;
-  max-width: 570px;
-  border-radius: 30px;
-  background: #efede9;
-  padding: 0 19px;
-  height: 47px;
-  gap: 12px;
-}
-.search input {
-  min-width: 0;
-  flex: 1;
-  outline: none;
-}
-.search input::placeholder {
-  color: var(--muted);
-}
-.search button {
-  width: 44px;
-  margin-right: -13px;
+.logo:hover img {
+  transform: rotate(-8deg);
 }
 .saved {
   position: relative;
@@ -490,10 +455,10 @@ dialog::backdrop {
   animation: fade 0.25s ease;
 }
 dialog.leaving {
-  animation: exit 0.17s ease-in forwards;
+  animation: exit 0.24s ease-in forwards;
 }
 dialog.leaving::backdrop {
-  animation: fade 0.17s reverse forwards;
+  animation: dimOut 0.28s ease forwards;
 }
 .panel {
   display: flex;
@@ -760,7 +725,7 @@ summary svg {
   color: #181816;
   background: #f3f3f1;
 }
-.showStores[aria-expanded="true"] svg,
+.showStores[aria-expanded="true"] svg:last-child,
 details[open] summary svg {
   transform: rotate(180deg);
 }
@@ -894,21 +859,12 @@ summary::-webkit-details-marker {
     margin-right: auto;
   }
   .logo span {
-    font-size: 20px;
-    padding: 3px 23px 3px 9px;
-    clip-path: polygon(
-      0 0,
-      calc(100% - 14px) 0,
-      100% 50%,
-      calc(100% - 14px) 100%,
-      0 100%
-    );
+    font-size: 25px;
+    letter-spacing: -1.25px;
   }
-  .logo span:after {
-    width: 5px;
-    height: 5px;
-    right: 10px;
-    top: calc(50% - 2.5px);
+  .logo img {
+    width: 32px;
+    height: 31px;
   }
   .saved,
   .currency {
@@ -1096,7 +1052,7 @@ summary::-webkit-details-marker {
     animation: slide 0.34s var(--ease);
   }
   dialog.leaving {
-    animation: down 0.19s ease-in forwards;
+    animation: down 0.32s cubic-bezier(0.38, 0, 0.68, 0.23) forwards;
   }
 }
 @keyframes slide {
@@ -1126,9 +1082,7 @@ summary::-webkit-details-marker {
   .saved b {
     font-size: 11px;
   }
-  .logo span {
-    font-size: 18px;
-  }
+
   .shelf {
     --legend: 78px;
     --height: 146px;
@@ -1199,5 +1153,187 @@ summary::-webkit-details-marker {
   .rack:has(article:only-of-type) .pack4 .box,
   .rack:has(article:only-of-type) .pack6 .box {
     max-width: 90cqh;
+  }
+}
+@keyframes dimOut {
+  to {
+    opacity: 0;
+  }
+}
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.34s var(--ease),
+    opacity 0.22s;
+}
+.fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.fold > div {
+  overflow: hidden;
+  min-height: 0;
+}
+.options .scroll section {
+  padding: 0;
+}
+.options .inside {
+  padding: 3px 2px 23px;
+}
+.options .chosen .inside {
+  padding-top: 22px;
+  border-bottom: 1px solid #e6e6e6;
+}
+.options section h3 {
+  margin: 0;
+}
+.options h3 button {
+  width: 100%;
+  justify-content: space-between;
+  letter-spacing: -0.025em;
+  min-height: 76px;
+  font-weight: 680;
+  text-align: left;
+}
+.options h3 small {
+  margin-left: auto;
+  letter-spacing: 0;
+  transition: opacity 0.2s;
+}
+.options h3 button[aria-expanded="true"] small {
+  opacity: 0;
+}
+.options h3 svg,
+.otherToggle svg {
+  transition: transform 0.28s var(--ease);
+}
+.options h3 button[aria-expanded="true"] svg,
+.otherToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.otherToggle {
+  width: 100%;
+  justify-content: space-between;
+  min-height: 52px;
+  margin-top: 10px;
+}
+dialog :focus-visible {
+  outline: 3px solid #096849;
+  outline-offset: -3px;
+}
+dialog .places button:focus-visible {
+  border-radius: 14px;
+}
+dialog .actions,
+dialog .panel > h2 {
+  flex: none;
+}
+html {
+  scroll-padding-top: 160px;
+}
+.portrait img,
+.box img {
+  opacity: 0;
+  transition:
+    opacity 0.32s ease,
+    transform 0.45s var(--ease);
+}
+.portrait img.loaded,
+.box img.loaded {
+  opacity: 1;
+}
+.portrait {
+  overflow: hidden;
+}
+.portrait:is(.pack4, .pack6) img {
+  width: 100%;
+  max-height: none;
+  height: auto;
+  position: absolute;
+}
+.shelf {
+  --height: clamp(190px, 19vw, 280px);
+}
+.shelf.lowShelf {
+  --height: clamp(100px, 11vw, 150px);
+}
+.stage .box {
+  max-width: 100cqw;
+}
+.stage .box img {
+  pointer-events: none;
+}
+article:is(.pack4, .pack6) .box {
+  width: min(100cqw, 230cqh);
+  max-width: 100cqw !important;
+  align-self: end;
+  flex: none;
+}
+.stage {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+.lowShelf .stage .box {
+  max-width: 100cqw;
+}
+@media (max-width: 1059px) {
+  .shelf {
+    --height: clamp(175px, 23vw, 238px);
+  }
+}
+@media (max-width: 719px) {
+  .shelf {
+    --height: clamp(125px, 35vw, 215px);
+  }
+  .shelf.lowShelf {
+    --height: clamp(75px, 19vw, 122px);
+  }
+  .portrait:is(.pack4, .pack6) {
+    min-height: 160px;
+    height: calc(80px + min(25vw, 128px));
+  }
+  .portrait:is(.pack4, .pack6) img {
+    width: min(95%, 485px);
+    top: calc(50% + 25px);
+    transform: translateY(-50%);
+  }
+  .options h3 button {
+    min-height: 66px;
+    font-size: 17px;
+  }
+  .options h3 small {
+    font-size: 13px;
+  }
+  .options .inside {
+    padding-bottom: 18px;
+  }
+  .options .chosen .inside {
+    padding-top: 16px;
+  }
+  .options .chosen h3 {
+    margin-bottom: 12px;
+  }
+  .options .applied button {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 719px) {
+  dialog.comparison[open] {
+    animation: slide 0.34s var(--ease);
+  }
+  dialog.comparison.leaving {
+    animation: down 0.32s cubic-bezier(0.38, 0, 0.68, 0.23) forwards;
   }
 }

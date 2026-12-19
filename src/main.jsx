@@ -1,7 +1,8 @@
+import containFocus from "./containFocus";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Search,
+  Store,
   Heart,
   ChevronDown,
   Check,
@@ -12,6 +13,7 @@ import {
 } from "lucide-react";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
+import ProductSearch from "./ProductSearch";
 import { markets, currencies, symbols, rates, catalog } from "./catalog";
 const categories = ["All", "Groceries", "Drinks", "Personal care", "Snacks"];
 const orders = ["Default", "Lowest price", "Biggest price gap"];
@@ -23,7 +25,30 @@ const normal = (s) =>
     .normalize("NFD")
     .toLowerCase()
     .replace(/[\u0300-\u036f-]/g, "");
-const products = [0, 2, 3, 7, 6, 5, 4, 1].map((i) => catalog[i]);
+const categoryPaths = [
+  "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+  "M3 10h18l-2 9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM7 10l4-7m6 7-4-7M9 14l.5 3M15 14l-.5 3",
+  "M5 7h14l-1.6 13H6.6L5 7Zm-1 0h16M13 7l1-4 4-1M6 12q3-2 6 0t6 0",
+  "M5 11h14v8q0 2-2 2H7q-2 0-2-2zM9 11V7h6v4M12 7V3M8 3h8l3 2M9 16h6",
+  "M20.7 13A9 9 0 1 1 11 3a5 5 0 0 0 5 5 5 5 0 0 0 4.7 5ZM8 10h.5m4 3h.5m-4 3h.5m6.5 0h.5",
+];
+function CategoryIcon({ i }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="21"
+      height="21"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={categoryPaths[i]} />
+    </svg>
+  );
+}
+const products = [0, 2, 3, 7, 6, 4, 5, 1].map((i) => catalog[i]);
 const initial = { query: "", category: 0, market: -1, order: 0 };
 function results({ query, category, market, order }, list) {
   const terms = normal(query.trim()).split(/\s+/);
@@ -32,9 +57,18 @@ function results({ query, category, market, order }, list) {
       (!category || categories[category] === p.category) &&
       (market < 0 || market === p.best) &&
       terms.every((w) =>
-        normal([p.name, p.category, p.chinese, p.keywords].join(" ")).includes(
-          w,
-        ),
+        normal(
+          [
+            p.name,
+            p.category,
+            p.chinese,
+            p.keywords,
+            p.size,
+            ...p.offers.map((o) => o.size),
+          ].join(" "),
+        )
+          .replace(/\s/g, "")
+          .includes(w),
       ),
   );
   if (order)
@@ -46,6 +80,7 @@ function Panel({ title, close, kind, children }) {
   useEffect(() => {
     const el = ref.current;
     el.showModal();
+    el.querySelector(".close").focus({ preventScroll: true });
     return () => el.close();
   }, []);
   function dismiss(action) {
@@ -63,6 +98,7 @@ function Panel({ title, close, kind, children }) {
       ref={ref}
       aria-label={title}
       className={kind}
+      onKeyDown={containFocus}
       onCancel={(e) => {
         e.preventDefault();
         dismiss();
@@ -80,7 +116,54 @@ function Panel({ title, close, kind, children }) {
     </dialog>
   );
 }
+function selected({ category, market, order }) {
+  return [
+    ...(market < 0 ? [] : [["market", "Lowest in " + markets[market]]]),
+    ...(order ? [["order", orders[order]]] : []),
+    ...(category ? [["category", categories[category]]] : []),
+  ];
+}
+function Chips({ view, change }) {
+  return (
+    <div className="applied">
+      {selected(view).map(([key, label]) => (
+        <button
+          key={key}
+          aria-label={"Remove " + label}
+          onClick={() => change({ [key]: initial[key] })}
+        >
+          {label}
+          <X size={15} />
+        </button>
+      ))}
+    </div>
+  );
+}
+function Fold({ name, summary, section, setSection, children }) {
+  const expanded = section === name;
+  return (
+    <section>
+      <h3>
+        <button
+          aria-expanded={expanded}
+          onClick={() => setSection(expanded ? "" : name)}
+        >
+          {name}
+          <small>{summary}</small>
+          <ChevronDown size={17} />
+        </button>
+      </h3>
+      <div className="fold" data-open={expanded} inert={!expanded}>
+        <div>
+          <div className="inside">{children}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
 function Filters({ value, list, apply, close }) {
+  const [section, setSection] = useState("Lowest price in");
+  const fold = { section, setSection };
   const [draft, set] = useState(value);
   const change = (patch) => set((d) => ({ ...d, ...patch }));
   const n = results(draft, list).length;
@@ -90,8 +173,19 @@ function Filters({ value, list, apply, close }) {
         <>
           <h2>Filters</h2>
           <div className="scroll">
-            <section>
-              <h3>Lowest price in</h3>
+            <div className="fold chosen" data-open={!!selected(draft).length}>
+              <div>
+                <div className="inside">
+                  <h3>Selected</h3>
+                  <Chips view={draft} change={change} />
+                </div>
+              </div>
+            </div>
+            <Fold
+              {...fold}
+              name="Lowest price in"
+              summary={markets[draft.market] || "Anywhere"}
+            >
               <div className="places">
                 {markets.map((m, i) => (
                   <button
@@ -109,9 +203,8 @@ function Filters({ value, list, apply, close }) {
                   </button>
                 ))}
               </div>
-            </section>
-            <section>
-              <h3>Sort by</h3>
+            </Fold>
+            <Fold {...fold} name="Sort by" summary={orders[draft.order]}>
               <div className="switch" style={{ "--selected": draft.order }}>
                 {orders.map((o, i) => (
                   <button
@@ -123,9 +216,12 @@ function Filters({ value, list, apply, close }) {
                   </button>
                 ))}
               </div>
-            </section>
-            <section>
-              <h3>Category</h3>
+            </Fold>
+            <Fold
+              {...fold}
+              name="Category"
+              summary={categories[draft.category]}
+            >
               <div className="choices">
                 {categories.map((c, i) => (
                   <button
@@ -137,7 +233,7 @@ function Filters({ value, list, apply, close }) {
                   </button>
                 ))}
               </div>
-            </section>
+            </Fold>
           </div>
           <div className="actions">
             <button
@@ -218,6 +314,7 @@ function Amount({ p, i, currency }) {
 }
 function Details({ p, close, currency, ...favourite }) {
   const [stores, reveal] = useState(false);
+  const [other, expand] = useState(false);
   const q = encodeURIComponent(p.name);
   const links = [
     ["Shopee SG", "https://shopee.sg/search?keyword=" + q],
@@ -232,8 +329,12 @@ function Details({ p, close, currency, ...favourite }) {
     <Panel title={p.name} kind="comparison" close={close}>
       {() => (
         <>
-          <div className="portrait">
-            <img src={base + p.index + ".jpg"} alt="" />
+          <div className={"portrait pack" + p.index}>
+            <img
+              src={base + p.index + ".jpg"}
+              alt=""
+              onLoad={(e) => e.currentTarget.classList.add("loaded")}
+            />
             <Favourite p={p} {...favourite} />
           </div>
           <div className="summary">
@@ -270,28 +371,44 @@ function Details({ p, close, currency, ...favourite }) {
               aria-expanded={stores}
               onClick={() => reveal(!stores)}
             >
+              <Store size={18} />
               {stores ? "Hide stores" : "Show stores"}
               <ChevronDown size={18} />
             </button>
-            {stores && (
-              <div className="more">
-                {p.note && <small>{p.note}</small>}
-                <details>
-                  <summary>
-                    Search other stores
-                    <ChevronDown size={17} />
-                  </summary>
-                  <div className="links">
-                    {links.map(([name, url]) => (
-                      <a href={url} key={name} target="_blank" rel="noreferrer">
-                        {name}
-                        <ArrowUpRight size={15} />
-                      </a>
-                    ))}
+            <div className="fold" data-open={stores} inert={!stores}>
+              <div>
+                <div className="more">
+                  {p.note && <small>{p.note}</small>}
+                  <div className="other">
+                    <button
+                      className="otherToggle"
+                      aria-expanded={other}
+                      onClick={() => expand(!other)}
+                    >
+                      Search other stores
+                      <ChevronDown size={17} />
+                    </button>
+                    <div className="fold" data-open={other} inert={!other}>
+                      <div>
+                        <div className="links">
+                          {links.map(([name, url]) => (
+                            <a
+                              href={url}
+                              key={name}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {name}
+                              <ArrowUpRight size={15} />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                </details>
+                </div>
               </div>
-            )}
+            </div>
           </div>
         </>
       )}
@@ -300,7 +417,13 @@ function Details({ p, close, currency, ...favourite }) {
 }
 function Shelf({ items, currency, open }) {
   return (
-    <section className="shelf" style={{ "--count": items.length }}>
+    <section
+      className={
+        "shelf" +
+        (items.every((p) => [4, 6].includes(p.index)) ? " lowShelf" : "")
+      }
+      style={{ "--count": items.length }}
+    >
       <div className="rack">
         <div className="counter" />
         <div className="legend">
@@ -317,7 +440,11 @@ function Shelf({ items, currency, open }) {
             >
               <span className="stage">
                 <span className="box">
-                  <img src={base + p.index + ".jpg"} alt="" />
+                  <img
+                    src={base + p.index + ".jpg"}
+                    alt=""
+                    onLoad={(e) => e.currentTarget.classList.add("loaded")}
+                  />
                 </span>
               </span>
               <span className="label">
@@ -399,33 +526,41 @@ function App() {
       <header>
         <nav>
           <button className="logo" onClick={reset}>
+            <img src={base + "hop.svg"} alt="" />
             <span>PriceHop</span>
           </button>
-          <div className="search">
-            <Search size={21} />
-            <input
-              aria-label="Search products or brands"
-              placeholder={
-                only ? "Search favourites" : "Search products or brands"
-              }
-              value={query}
-              onChange={(e) => {
-                update({ query: e.target.value });
+          <div className="findGroup">
+            <ProductSearch
+              key={String(only)}
+              query={query}
+              only={only}
+              find={(text) => results({ ...view, query: text }, list)}
+              submit={(text) => {
+                update({ query: text });
                 window.scrollTo(0, 0);
               }}
+              compare={open}
             />
-            {query && (
-              <button
-                aria-label="Clear search"
-                onClick={() => update({ query: "" })}
-              >
-                <X size={18} />
-              </button>
-            )}
+            <button
+              className="filters"
+              aria-label={
+                "Filters" +
+                (selected(view).length
+                  ? ", " + selected(view).length + " selected"
+                  : "")
+              }
+              aria-haspopup="dialog"
+              onClick={() => open("filters")}
+            >
+              <SlidersHorizontal size={19} />
+              <span>Filters</span>
+              {selected(view).length > 0 && <b>{selected(view).length}</b>}
+            </button>
           </div>
           <button
             className="saved"
             aria-label="Favourites"
+            title="Favourites"
             aria-pressed={only}
             onClick={() => {
               setOnly(!only);
@@ -433,7 +568,6 @@ function App() {
             }}
           >
             <Heart size={22} fill={only ? "currentColor" : "none"} />
-            Favourites{saved.length > 0 && <b>{saved.length}</b>}
           </button>
           <button
             className="currency"
@@ -445,6 +579,7 @@ function App() {
             <ChevronDown size={16} />
           </button>
         </nav>
+        {selected(view).length > 0 && <Chips view={view} change={update} />}
       </header>
       <main>
         <div className="intro">
@@ -461,15 +596,6 @@ function App() {
               </>
             )}
           </h1>
-          <button
-            className="filters"
-            aria-haspopup="dialog"
-            onClick={() => open("filters")}
-          >
-            <SlidersHorizontal size={18} />
-            <span>Filters</span>
-            {(order > 0 || market >= 0) && <b />}
-          </button>
           <div className="cats" role="group" aria-label="Categories">
             {categories.map((c, i) => (
               <button
@@ -477,30 +603,18 @@ function App() {
                 aria-pressed={category === i}
                 onClick={() => update({ category: i })}
               >
+                <CategoryIcon i={i} />
                 {c}
               </button>
             ))}
           </div>
-          {(order > 0 || market >= 0) && (
-            <div className="applied">
-              {market >= 0 && (
-                <button onClick={() => update({ market: -1 })}>
-                  Lowest in {markets[market]}
-                  <X size={15} />
-                </button>
-              )}
-              {order > 0 && (
-                <button onClick={() => update({ order: 0 })}>
-                  {orders[order]}
-                  <X size={15} />
-                </button>
-              )}
-            </div>
-          )}
         </div>
         {Array.from({ length: Math.ceil(items.length / cols) }, (_, i) => (
           <Shelf
-            key={i}
+            key={items
+              .slice(i * cols, (i + 1) * cols)
+              .map((p) => p.index)
+              .join("-")}
             items={items.slice(i * cols, (i + 1) * cols)}
             {...{ currency, open }}
           />
