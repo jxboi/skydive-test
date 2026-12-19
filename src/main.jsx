@@ -314,7 +314,7 @@ function Details({ p, close, currency, ...favourite }) {
     </Panel>
   );
 }
-function Shelf({ items, currency, open, ...favourite }) {
+function Shelf({ items, currency, open }) {
   return (
     <section className="shelf" style={{ "--count": items.length }}>
       <div className="rack">
@@ -345,7 +345,6 @@ function Shelf({ items, currency, open, ...favourite }) {
                 <small>Per {p.size}</small>
               </span>
             </button>
-            <Favourite p={p} {...favourite} />
             {p.offers.map((o, i) => (
               <a
                 className="price"
@@ -520,7 +519,7 @@ function App() {
           <Shelf
             key={i}
             items={items.slice(i * cols, (i + 1) * cols)}
-            {...{ currency, open, saved, toggle }}
+            {...{ currency, open }}
           />
         ))}
         {!items.length && (

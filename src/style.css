@@ -1008,10 +1008,6 @@ summary::-webkit-details-marker {
   .heart svg {
     width: 18px;
   }
-  .shelf .heart {
-    right: -4px;
-    top: 0;
-  }
   .box {
     max-width: 74cqh;
   }
@@ -1194,12 +1190,6 @@ summary::-webkit-details-marker {
 .rack {
   overflow: clip;
   overflow-clip-margin: 5px;
-}
-@media (min-width: 720px) {
-  .shelf .heart {
-    top: 8px;
-    right: 6px;
-  }
 }
 .legend span:nth-of-type(2) {
   grid-row: 4;
