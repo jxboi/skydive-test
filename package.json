@@ -1,0 +1,29 @@
+{
+  "name": "skydive-test",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jxboi/skydive-test.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jxboi/skydive-test/issues"
+  },
+  "homepage": "https://github.com/jxboi/skydive-test#readme",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "flag-icons": "^7.9.0",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^7.3.8"
+  }
+}
