@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Search,
@@ -6,129 +6,234 @@ import {
   ChevronDown,
   Check,
   X,
-  ExternalLink,
+  ArrowUpRight,
   SlidersHorizontal,
+  ChevronRight,
 } from "lucide-react";
 import "@fontsource-variable/dm-sans";
 import "./style.css";
 import { markets, currencies, symbols, rates, catalog } from "./catalog";
-
-const categories = [
-  "All products",
-  "Groceries",
-  "Drinks",
-  "Personal care",
-  "Snacks",
-];
-const sortOptions = ["Biggest price gap", "Lowest price", "Name A–Z"];
-const filters = [
-  "All prices",
-  "At least 30% apart",
-  "At least 50% apart",
-  ...markets.map((m) => "Cheapest in " + m),
-];
+const categories = ["All", "Groceries", "Drinks", "Personal care", "Snacks"];
+const orders = ["Default", "Lowest price", "Biggest price gap"];
+const base = import.meta.env.BASE_URL;
+const money = (v, i) =>
+  symbols[i] + (Math.round((v + 1e-9) * 100) / 100).toFixed(2);
 const normal = (s) =>
   s
     .normalize("NFD")
     .toLowerCase()
     .replace(/[\u0300-\u036f-]/g, "");
-const money = (v, i) =>
-  symbols[i] + (Math.round((v + 1e-9) * 100) / 100).toFixed(2);
-function Price({ value, currency }) {
-  return (
-    <b className="amount">
-      <span aria-label="Estimated">≈</span>
-      {money(value * rates[currency], currency)}
-    </b>
+const products = [0, 2, 3, 7, 6, 5, 4, 1].map((i) => catalog[i]);
+const initial = { query: "", category: 0, market: -1, order: 0 };
+function results({ query, category, market, order }, list) {
+  const terms = normal(query.trim()).split(/\s+/);
+  const items = list.filter(
+    (p) =>
+      (!category || categories[category] === p.category) &&
+      (market < 0 || market === p.best) &&
+      terms.every((w) =>
+        normal([p.name, p.category, p.chinese, p.keywords].join(" ")).includes(
+          w,
+        ),
+      ),
   );
+  if (order)
+    items.sort(order === 1 ? (a, b) => a.low - b.low : (a, b) => b.gap - a.gap);
+  return items;
 }
-function Panel({ title, close, children }) {
+function Panel({ title, close, kind, children }) {
   const ref = useRef(null);
   useEffect(() => {
-    ref.current.showModal();
+    const el = ref.current;
+    el.showModal();
+    return () => el.close();
   }, []);
+  function dismiss(action) {
+    const el = ref.current;
+    if (el.classList.contains("leaving")) return;
+    el.classList.add("leaving");
+    Promise.allSettled(el.getAnimations().map((a) => a.finished)).then(() => {
+      el.close();
+      action?.();
+      close();
+    });
+  }
   return (
     <dialog
       ref={ref}
       aria-label={title}
-      onClose={close}
+      className={kind}
+      onCancel={(e) => {
+        e.preventDefault();
+        dismiss();
+      }}
       onClick={(e) => {
-        if (e.target === ref.current) ref.current.close();
+        if (e.target === ref.current) dismiss();
       }}
     >
-      <section>
-        <button
-          className="close"
-          aria-label="Close"
-          onClick={() => ref.current.close()}
-        >
+      <div className="panel">
+        <button className="close" aria-label="Close" onClick={() => dismiss()}>
           <X size={20} />
         </button>
-        {children}
-      </section>
+        {children(dismiss)}
+      </div>
     </dialog>
   );
 }
-function Options({ sort, filter, apply, close }) {
-  const [order, changeOrder] = useState(sort),
-    [prices, changePrices] = useState(filter);
+function Filters({ value, list, apply, close }) {
+  const [draft, set] = useState(value);
+  const change = (patch) => set((d) => ({ ...d, ...patch }));
+  const n = results(draft, list).length;
   return (
-    <Panel title="Sort & filter" close={close}>
-      <h2>Sort &amp; filter</h2>
-      <fieldset>
-        <legend>Sort by</legend>
-        {sortOptions.map((o, i) => (
-          <label key={o}>
-            <input
-              type="radio"
-              name="sort"
-              checked={order === i + 1}
-              onChange={() => changeOrder(i + 1)}
-            />
-            {o}
-          </label>
-        ))}
-      </fieldset>
-      <fieldset>
-        <legend>Prices</legend>
-        {filters.map((o, i) => (
-          <label key={o}>
-            <input
-              type="radio"
-              name="prices"
-              checked={prices === i}
-              onChange={() => changePrices(i)}
-            />
-            {i > 2 && <Flag i={i - 3} />}
-            {o}
-          </label>
-        ))}
-      </fieldset>
-      <div className="actions">
-        <button onClick={() => apply(0, 0)}>Reset</button>
-        <button onClick={() => apply(order, prices)}>Show products</button>
-      </div>
+    <Panel title="Filters" kind="options" close={close}>
+      {(dismiss) => (
+        <>
+          <h2>Filters</h2>
+          <div className="scroll">
+            <section>
+              <h3>Lowest price in</h3>
+              <div className="places">
+                {markets.map((m, i) => (
+                  <button
+                    key={m}
+                    aria-pressed={draft.market === i}
+                    onClick={() =>
+                      change({ market: draft.market === i ? -1 : i })
+                    }
+                  >
+                    <span>
+                      <i style={{ backgroundPosition: i * 50 + "% center" }} />
+                      <Check size={16} />
+                    </span>
+                    {m}
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section>
+              <h3>Sort by</h3>
+              <div className="switch" style={{ "--selected": draft.order }}>
+                {orders.map((o, i) => (
+                  <button
+                    key={o}
+                    aria-pressed={draft.order === i}
+                    onClick={() => change({ order: i })}
+                  >
+                    {o}
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section>
+              <h3>Category</h3>
+              <div className="choices">
+                {categories.map((c, i) => (
+                  <button
+                    key={c}
+                    aria-pressed={draft.category === i}
+                    onClick={() => change({ category: i })}
+                  >
+                    {c}
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
+          <div className="actions">
+            <button
+              disabled={!draft.order && draft.market < 0 && !draft.category}
+              onClick={() => set({ ...initial, query: value.query })}
+            >
+              Clear all
+            </button>
+            <button
+              className="primary"
+              disabled={!n}
+              onClick={() => dismiss(() => apply(draft))}
+              aria-live="polite"
+            >
+              <span key={n}>
+                {n
+                  ? "Show " + n + " product" + (n === 1 ? "" : "s")
+                  : "No matches"}
+              </span>
+            </button>
+          </div>
+        </>
+      )}
     </Panel>
   );
 }
-function Flag({ i }) {
+function Currency({ currency, onChange, close }) {
   return (
-    <img
-      className="flag"
-      alt=""
-      src={import.meta.env.BASE_URL + ["sg", "my", "cn"][i] + ".svg"}
-    />
+    <Panel title="Currency" kind="currencies" close={close}>
+      {(dismiss) => (
+        <>
+          <h2>Currency</h2>
+          <div className="scroll">
+            {currencies.map((code, i) => (
+              <button
+                key={code}
+                aria-pressed={i === currency}
+                onClick={() => dismiss(() => onChange(i))}
+              >
+                <b>{code}</b>
+                {["Singapore dollar", "Malaysian ringgit", "Chinese yuan"][i]}
+                {i === currency && <Check size={20} />}
+              </button>
+            ))}
+            <details>
+              <summary>
+                Exchange rates
+                <ChevronDown size={18} />
+              </summary>
+              <p>
+                S$1 ≈ RM {rates[1]} ≈ ¥{rates[2]}
+              </p>
+              <a
+                href="https://api.frankfurter.dev/v1/2026-12-18?base=SGD&symbols=MYR,CNY"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Frankfurter · 18 December 2026 <ArrowUpRight size={16} />
+              </a>
+            </details>
+          </div>
+        </>
+      )}
+    </Panel>
   );
 }
-function Market({ i }) {
+function Favourite({ p, saved, toggle }) {
+  const on = saved.includes(p.index),
+    label = on ? "Remove from favourites" : "Add to favourites";
   return (
-    <>
-      <Flag i={i} />
-      {markets[i]}
-    </>
+    <button
+      className="heart"
+      title={label}
+      aria-label={label + " · " + p.name}
+      aria-pressed={on}
+      onClick={() => toggle(p.index)}
+    >
+      <Heart size={21} fill={on ? "currentColor" : "none"} />
+    </button>
   );
 }
-function Details({ p, close, currency }) {
+function Amount({ p, i, currency }) {
+  return (
+    <span className={p.best === i ? "amount best" : "amount"}>
+      {p.best === i && (
+        <Check size={16} strokeWidth={2.6} aria-label="Lowest price" />
+      )}
+      <span className="approx" aria-label="Estimated">
+        ≈
+      </span>
+      {money(p.offers[i].sgd * rates[currency], currency)}
+    </span>
+  );
+}
+function Details({ p, close, currency, ...favourite }) {
+  const [stores, reveal] = useState(false);
   const q = encodeURIComponent(p.name);
   const links = [
     ["Shopee SG", "https://shopee.sg/search?keyword=" + q],
@@ -140,275 +245,304 @@ function Details({ p, close, currency }) {
     ],
   ];
   return (
-    <Panel title={p.name} close={close}>
-      <div className="detailHeading">
-        <img
-          className="detailPic"
-          src={import.meta.env.BASE_URL + p.index + ".jpg"}
-          alt=""
-        />
-        <div>
-          <h2>{p.name}</h2>
-          <small>Per {p.size}</small>
-        </div>
-      </div>
-      {p.offers.map((o, i) => (
-        <a
-          key={i}
-          className={"offer " + (p.best === i ? "best" : "")}
-          target="_blank"
-          rel="noreferrer"
-          href={o.url}
-        >
-          <div>
-            <strong>
-              <Market i={i} />
-            </strong>
-            <small>
-              {o.store} <ExternalLink size={14} />
-            </small>
+    <Panel title={p.name} kind="comparison" close={close}>
+      {() => (
+        <>
+          <div className="portrait">
+            <img src={base + p.index + ".jpg"} alt="" />
+            <Favourite p={p} {...favourite} />
           </div>
-          <div>
-            <Price value={o.sgd} currency={currency} />
-            <small>
-              {money(o.price, i)} for {o.size}
-            </small>
+          <div className="summary">
+            <h2>{p.name}</h2>
+            <p>Per {p.size}</p>
+            {p.offers.map((o, i) => (
+              <a
+                key={i}
+                className="offer"
+                href={o.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <div>
+                  <strong>{markets[i]}</strong>
+                  <Amount p={p} i={i} currency={currency} />
+                  <ArrowUpRight size={17} />
+                </div>
+                <div
+                  className={"seller " + (stores ? "expanded" : "")}
+                  aria-hidden={!stores}
+                >
+                  <div>
+                    <span>{o.store}</span>
+                    <span>
+                      {money(o.price, i)} · {o.size}
+                    </span>
+                  </div>
+                </div>
+              </a>
+            ))}
+            <button
+              className="showStores"
+              aria-expanded={stores}
+              onClick={() => reveal(!stores)}
+            >
+              {stores ? "Hide stores" : "Show stores"}
+              <ChevronDown size={18} />
+            </button>
+            {stores && (
+              <div className="more">
+                {p.note && <small>{p.note}</small>}
+                <details>
+                  <summary>
+                    Search other stores
+                    <ChevronDown size={17} />
+                  </summary>
+                  <div className="links">
+                    {links.map(([name, url]) => (
+                      <a href={url} key={name} target="_blank" rel="noreferrer">
+                        {name}
+                        <ArrowUpRight size={15} />
+                      </a>
+                    ))}
+                  </div>
+                </details>
+              </div>
+            )}
           </div>
-        </a>
-      ))}
-      {p.note && <small className="note">{p.note}</small>}
-      <details>
-        <summary>
-          Other stores <ChevronDown size={17} />
-        </summary>
-        <div className="links">
-          {links.map(([n, u]) => (
-            <a key={n} href={u} rel="noreferrer" target="_blank">
-              {n} <ExternalLink size={14} />
-            </a>
-          ))}
-        </div>
-      </details>
+        </>
+      )}
     </Panel>
   );
 }
+function Shelf({ items, currency, open, ...favourite }) {
+  return (
+    <section className="shelf" style={{ "--count": items.length }}>
+      <div className="rack">
+        <div className="counter" />
+        <div className="legend">
+          <img src={base + "hare.png"} alt="" />
+          {markets.map((m) => (
+            <span key={m}>{m}</span>
+          ))}
+        </div>
+        {items.map((p) => (
+          <article key={p.index} className={"pack" + p.index}>
+            <button
+              className="product"
+              aria-haspopup="dialog"
+              onClick={() => open(p)}
+            >
+              <span className="stage">
+                <span className="box">
+                  <img src={base + p.index + ".jpg"} alt="" />
+                </span>
+              </span>
+              <span className="label">
+                <strong>
+                  {p.name}
+                  <ChevronRight size={15} />
+                </strong>
+                <small>Per {p.size}</small>
+              </span>
+            </button>
+            <Favourite p={p} {...favourite} />
+            {p.offers.map((o, i) => (
+              <a
+                className="price"
+                key={i}
+                href={o.url}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={
+                  p.name +
+                  ", " +
+                  markets[i] +
+                  ", estimated " +
+                  money(o.sgd * rates[currency], currency) +
+                  (p.best === i ? ", lowest price" : "") +
+                  ", view store"
+                }
+              >
+                <Amount p={p} i={i} currency={currency} />
+              </a>
+            ))}
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+function shelfSize() {
+  return innerWidth < 720 ? 2 : innerWidth < 1060 ? 3 : 4;
+}
 function App() {
-  const [options, showOptions] = useState(false);
-  const [query, setQuery] = useState(""),
-    [cat, setCat] = useState("All products"),
-    [currency, setCurrency] = useState(0),
-    [sort, setSort] = useState(0),
-    [filter, setFilter] = useState(0),
-    [savedOnly, setOnly] = useState(false),
-    [detail, setDetail] = useState(null);
-  const [saved, setSaved] = useState(() =>
+  const [cols, setCols] = useState(shelfSize);
+  useEffect(() => {
+    const resize = () => setCols(shelfSize());
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
+  const [saved, save] = useState(() =>
     JSON.parse(localStorage.getItem("hopSaved") || "[]"),
   );
-  function toggle(id) {
-    const next = saved.includes(id)
-      ? saved.filter((n) => n !== id)
-      : [...saved, id];
-    setSaved(next);
+  const [currency, setCurrency] = useState(0),
+    [panel, open] = useState(null),
+    [only, setOnly] = useState(false);
+  const [views, setViews] = useState([initial, initial]);
+  const view = views[+only],
+    { query, category, market, order } = view;
+  const update = (patch) =>
+    setViews((prev) =>
+      prev.map((v, i) => (i === +only ? { ...v, ...patch } : v)),
+    );
+  const list = only
+    ? products.filter((p) => saved.includes(p.index))
+    : products;
+  const items = results(view, list);
+  const close = () => open(null);
+  function toggle(i) {
+    const next = saved.includes(i)
+      ? saved.filter((n) => n !== i)
+      : [...saved, i];
     localStorage.setItem("hopSaved", JSON.stringify(next));
+    save(next);
   }
-  function reset(only = false) {
-    setCat("All products");
-    setQuery("");
-    setOnly(only);
-    setFilter(0);
-    setSort(0);
+  function reset() {
+    setViews([initial, initial]);
+    setOnly(false);
     window.scrollTo(0, 0);
   }
-  const items = [0, 6, 2, 3, 4, 5, 1, 7]
-    .map((i) => catalog[i])
-    .filter((p) => {
-      const words = normal(
-        [p.name, p.keywords, p.chinese, p.category].join(" "),
-      );
-      return (
-        (!savedOnly || saved.includes(p.index)) &&
-        (cat === "All products" || cat === p.category) &&
-        normal(query.trim())
-          .split(/\s+/)
-          .every((w) => words.includes(w)) &&
-        (!filter ||
-          (filter < 3 ? p.gap >= [0, 30, 50][filter] : p.best === filter - 3))
-      );
-    });
-  if (sort)
-    items.sort((a, b) =>
-      sort === 1
-        ? b.gap - a.gap
-        : sort === 2
-          ? a.low - b.low
-          : a.name.localeCompare(b.name),
-    );
   return (
     <>
       <header>
         <nav>
-          <button className="logo" onClick={() => reset()}>
-            <img src={import.meta.env.BASE_URL + "hop.svg"} alt="" />
-            PriceHop
+          <button className="logo" onClick={reset}>
+            <span>PriceHop</span>
           </button>
           <div className="search">
-            <Search />
+            <Search size={21} />
             <input
-              placeholder="Search products or brands"
               aria-label="Search products or brands"
+              placeholder={
+                only ? "Search favourites" : "Search products or brands"
+              }
               value={query}
               onChange={(e) => {
-                setQuery(e.target.value);
+                update({ query: e.target.value });
                 window.scrollTo(0, 0);
               }}
             />
             {query && (
-              <button aria-label="Clear search" onClick={() => setQuery("")}>
-                <X />
+              <button
+                aria-label="Clear search"
+                onClick={() => update({ query: "" })}
+              >
+                <X size={18} />
               </button>
             )}
           </div>
           <button
             className="saved"
-            aria-pressed={savedOnly}
-            onClick={() => reset(!savedOnly)}
+            aria-label="Favourites"
+            aria-pressed={only}
+            onClick={() => {
+              setOnly(!only);
+              window.scrollTo(0, 0);
+            }}
           >
-            <Heart fill={savedOnly ? "currentColor" : "none"} />
-            Saved{saved.length > 0 ? " (" + saved.length + ")" : ""}
+            <Heart size={22} fill={only ? "currentColor" : "none"} />
+            Favourites{saved.length > 0 && <b>{saved.length}</b>}
           </button>
-          <label className="currency">
-            <Flag i={currency} />
+          <button
+            className="currency"
+            aria-label={"Currency, " + currencies[currency]}
+            aria-haspopup="dialog"
+            onClick={() => open("currency")}
+          >
             {currencies[currency]}
             <ChevronDown size={16} />
-            <select
-              aria-label="Currency"
-              value={currency}
-              onChange={(e) => setCurrency(+e.target.value)}
-            >
-              {currencies.map((c, i) => (
-                <option key={c} value={i}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
+          </button>
         </nav>
       </header>
       <main>
-        <div className="cats" role="group" aria-label="Categories">
-          {categories.map((name, i) => (
-            <button
-              key={name}
-              aria-label={name}
-              aria-pressed={cat === name}
-              onClick={() => setCat(name)}
-            >
-              <span>{name}</span>
-              <span className="compact">
-                {["All", "Groceries", "Drinks", "Care", "Snacks"][i]}
-              </span>
-              <i className={"art art" + i} aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-        <div className="toolbar">
-          <h1 aria-live="polite">
-            {savedOnly
-              ? "Saved products"
-              : query
-                ? "Search results"
-                : cat === "All products"
-                  ? "Popular products"
-                  : cat}
+        <div className="intro">
+          <h1>
+            {only ? (
+              <i>Favourites</i>
+            ) : query ? (
+              <>
+                Search <i>results</i>
+              </>
+            ) : (
+              <>
+                Everyday <i>essentials</i>
+              </>
+            )}
           </h1>
           <button
             className="filters"
             aria-haspopup="dialog"
-            onClick={() => showOptions(true)}
+            onClick={() => open("filters")}
           >
             <SlidersHorizontal size={18} />
-            Sort &amp; filter
-            {(sort > 0 || filter > 0) && (
-              <em>{Number(sort > 0) + Number(filter > 0)}</em>
-            )}
+            <span>Filters</span>
+            {(order > 0 || market >= 0) && <b />}
           </button>
-        </div>
-        {options && (
-          <Options
-            sort={sort}
-            filter={filter}
-            close={() => showOptions(false)}
-            apply={(order, prices) => {
-              setSort(order);
-              setFilter(prices);
-              showOptions(false);
-            }}
-          />
-        )}
-        <div className="grid">
-          {items.map((p) => (
-            <article key={p.index}>
-              <button className="product" onClick={() => setDetail(p)}>
-                <img
-                  className="photo"
-                  alt=""
-                  src={import.meta.env.BASE_URL + p.index + ".jpg"}
-                />
-                <strong>{p.name}</strong>
-                <span className="size">Per {p.size}</span>
-                {p.offers.map((o, i) => (
-                  <span
-                    className={"price " + (i === p.best ? "best" : "")}
-                    key={i}
-                  >
-                    <Market i={i} />
-                    {i === p.best && (
-                      <Check
-                        size={16}
-                        strokeWidth={3}
-                        aria-label="Lowest price"
-                      />
-                    )}
-                    <Price value={o.sgd} currency={currency} />
-                  </span>
-                ))}
-              </button>
+          <div className="cats" role="group" aria-label="Categories">
+            {categories.map((c, i) => (
               <button
-                className="heart"
-                aria-label={"Save " + p.name}
-                aria-pressed={saved.includes(p.index)}
-                onClick={() => toggle(p.index)}
+                key={c}
+                aria-pressed={category === i}
+                onClick={() => update({ category: i })}
               >
-                <Heart
-                  fill={saved.includes(p.index) ? "currentColor" : "none"}
-                />
+                {c}
               </button>
-            </article>
-          ))}
+            ))}
+          </div>
+          {(order > 0 || market >= 0) && (
+            <div className="applied">
+              {market >= 0 && (
+                <button onClick={() => update({ market: -1 })}>
+                  Lowest in {markets[market]}
+                  <X size={15} />
+                </button>
+              )}
+              {order > 0 && (
+                <button onClick={() => update({ order: 0 })}>
+                  {orders[order]}
+                  <X size={15} />
+                </button>
+              )}
+            </div>
+          )}
         </div>
+        {Array.from({ length: Math.ceil(items.length / cols) }, (_, i) => (
+          <Shelf
+            key={i}
+            items={items.slice(i * cols, (i + 1) * cols)}
+            {...{ currency, open, saved, toggle }}
+          />
+        ))}
         {!items.length && (
           <div className="empty">
+            <img src={base + "hare.png"} alt="" />
             <h2>
-              {savedOnly && !saved.length
-                ? "No saved products"
-                : "No matching products"}
+              {!list.length ? "No favourites yet" : "No matching products"}
             </h2>
-            <button onClick={() => reset()}>Show all products</button>
+            <button className="primary" onClick={reset}>
+              View all products
+            </button>
           </div>
         )}
-        <footer>
-          December 2026 prices ·{" "}
-          <a
-            href="https://api.frankfurter.dev/v1/2026-12-18?base=SGD&symbols=MYR,CNY"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Exchange rates from 18 Dec
-          </a>
-        </footer>
       </main>
-      {detail && (
-        <Details p={detail} close={() => setDetail(null)} currency={currency} />
+      {panel === "filters" && (
+        <Filters value={view} list={list} apply={update} close={close} />
+      )}
+      {panel === "currency" && (
+        <Currency currency={currency} onChange={setCurrency} close={close} />
+      )}
+      {panel?.name && (
+        <Details p={panel} {...{ close, currency, saved, toggle }} />
       )}
     </>
   );
