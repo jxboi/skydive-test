@@ -44,7 +44,6 @@ nav,
 .offer > div:first-child,
 .links a,
 summary,
-.currencies a,
 .actions,
 .switch,
 .places,
@@ -666,14 +665,6 @@ h3 {
 }
 .currencies button svg {
   margin-left: auto;
-}
-.currencies a {
-  padding-bottom: 14px;
-  font-size: 15px;
-  text-decoration: underline;
-}
-.currencies p {
-  margin: 0 0 12px;
 }
 .comparison {
   width: min(94%, 850px);

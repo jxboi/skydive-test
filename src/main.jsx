@@ -182,22 +182,6 @@ function Currency({ currency, onChange, close }) {
                 {i === currency && <Check size={20} />}
               </button>
             ))}
-            <details>
-              <summary>
-                Exchange rates
-                <ChevronDown size={18} />
-              </summary>
-              <p>
-                S$1 ≈ RM {rates[1]} ≈ ¥{rates[2]}
-              </p>
-              <a
-                href="https://api.frankfurter.dev/v1/2026-12-18?base=SGD&symbols=MYR,CNY"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Frankfurter · 18 December 2026 <ArrowUpRight size={16} />
-              </a>
-            </details>
           </div>
         </>
       )}
