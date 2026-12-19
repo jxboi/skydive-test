@@ -583,18 +583,8 @@ function App() {
       </header>
       <main>
         <div className="intro">
-          <h1>
-            {only ? (
-              <i>Favourites</i>
-            ) : query ? (
-              <>
-                Search <i>results</i>
-              </>
-            ) : (
-              <>
-                Everyday <i>essentials</i>
-              </>
-            )}
+          <h1 className={only ? "listTitle" : "visuallyHidden"}>
+            {only ? "Favourites" : query ? "Search results" : "Everyday essentials"}
           </h1>
           <div className="cats" role="group" aria-label="Categories">
             {categories.map((c, i) => (

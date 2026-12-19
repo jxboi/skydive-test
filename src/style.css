@@ -128,8 +128,8 @@ nav {
 .intro {
   flex-wrap: wrap;
   justify-content: space-between;
-  margin: 21px auto 18px;
-  gap: 18px 8px;
+  margin: 8px auto 14px;
+  gap: 10px 8px;
 }
 h1,
 h2,
@@ -137,17 +137,17 @@ h3,
 p {
   margin: 0;
 }
-h1 {
-  font-size: clamp(44px, 5.15vw, 80px);
-  line-height: 1.1;
-  letter-spacing: -0.067em;
-  font-weight: 770;
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-h1 i {
-  font:
-    italic 1.17em/0.92 "Times New Roman",
-    serif;
-  letter-spacing: -0.068em;
+.listTitle {
+  font-size: clamp(21px, 2vw, 28px);
+  letter-spacing: -0.04em;
 }
 .filters {
   border-radius: 24px;
@@ -166,6 +166,7 @@ h1 i {
   right: 6px;
 }
 .cats {
+  justify-content: center;
   width: 100%;
   gap: clamp(28px, 3.8vw, 68px);
   border-bottom: 1px solid #b9b7b0;
@@ -886,9 +887,6 @@ summary::-webkit-details-marker {
   .intro {
     margin: 10px auto 12px;
     gap: 10px 2px;
-  }
-  h1 {
-    font-size: clamp(26px, 7.6vw, 43px);
   }
   .filters {
     padding: 0;
