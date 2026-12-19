@@ -320,7 +320,6 @@ function Shelf({ items, currency, open }) {
       <div className="rack">
         <div className="counter" />
         <div className="legend">
-          <img src={base + "hare.png"} alt="" />
           {markets.map((m) => (
             <span key={m}>{m}</span>
           ))}
@@ -524,7 +523,6 @@ function App() {
         ))}
         {!items.length && (
           <div className="empty">
-            <img src={base + "hare.png"} alt="" />
             <h2>
               {!list.length ? "No favourites yet" : "No matching products"}
             </h2>
