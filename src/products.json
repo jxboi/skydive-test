@@ -1,0 +1,881 @@
+[
+  {
+    "index": 0,
+    "name": "Nutella Hazelnut Spread",
+    "category": "Groceries",
+    "chinese": "能多益榛子酱",
+    "keywords": "chocolate",
+    "amount": 350,
+    "unit": "g",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 6.45,
+        "quantity": 350,
+        "url": "https://www.fairprice.com.sg/product/nutella-hazelnut-spread-350g-13206006",
+        "regularPrice": 7.8
+      },
+      {
+        "store": "Lotus’s Plentong",
+        "price": 15.99,
+        "quantity": 350,
+        "url": "https://www.foodpanda.my/shop/hp23/lotuss-plentong/campaign/banner-6b192508864ac0ff2201e41d",
+        "regularPrice": 19.9
+      },
+      {
+        "store": "GZ Grocery",
+        "price": 47,
+        "quantity": 350,
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=2055"
+      }
+    ]
+  },
+  {
+    "index": 2,
+    "name": "Nescafé Gold Original",
+    "category": "Drinks",
+    "chinese": "雀巢金牌咖啡",
+    "keywords": "coffee instant",
+    "amount": 100,
+    "unit": "g",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 19.95,
+        "quantity": 200,
+        "url": "https://www.fairprice.com.sg/product/13151864"
+      },
+      {
+        "store": "pandamart JB",
+        "price": 26.61,
+        "quantity": 100,
+        "url": "https://www.foodpanda.my/darkstore/l9dq/pandamart-johor-bharu/product/1377998997",
+        "regularPrice": 29.9
+      },
+      {
+        "store": "GZ Grocery",
+        "price": 112,
+        "quantity": 200,
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=6216"
+      }
+    ]
+  },
+  {
+    "index": 3,
+    "name": "Coca-Cola Zero Sugar",
+    "category": "Drinks",
+    "chinese": "零度可口可乐",
+    "keywords": "coke soda",
+    "amount": 320,
+    "unit": "ml",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 4,
+        "quantity": 1280,
+        "label": "4 × 320 ml",
+        "url": "https://www.fairprice.com.sg/product/bcrs-coca-cola-can-drink-zero-sugar-4-x-320ml-13281361",
+        "regularPrice": 4.2
+      },
+      {
+        "store": "pandamart JB",
+        "price": 7.28,
+        "quantity": 1280,
+        "label": "4 × 320 ml",
+        "url": "https://www.foodpanda.my/darkstore/l9dq/pandamart-johor-bharu/product/1377998863",
+        "regularPrice": 8
+      },
+      {
+        "store": "GZ Grocery",
+        "price": 18,
+        "quantity": 1980,
+        "label": "6 × 330 ml",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=6313"
+      }
+    ],
+    "note": "FairPrice adds a refundable S$0.40 deposit for four cans."
+  },
+  {
+    "index": 7,
+    "name": "Tabasco Pepper Sauce",
+    "category": "Groceries",
+    "chinese": "辣椒仔原味辣椒酱",
+    "keywords": "hot sauce",
+    "amount": 60,
+    "unit": "ml",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 3.15,
+        "quantity": 60,
+        "url": "https://www.fairprice.com.sg/product/tabasco-sauce-pepper-60ml-60ml-129206",
+        "regularPrice": 3.5
+      },
+      null,
+      {
+        "store": "GZ Grocery",
+        "price": 24,
+        "quantity": 60,
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=1412"
+      }
+    ],
+    "note": "The Johor Bahru listing has conflicting bottle sizes, so it’s excluded."
+  },
+  {
+    "index": 6,
+    "name": "Colgate Cavity Protection",
+    "category": "Personal care",
+    "chinese": "高露洁防蛀牙膏",
+    "keywords": "toothpaste mint",
+    "amount": 100,
+    "unit": "g",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 3.99,
+        "quantity": 100,
+        "url": "https://www.fairprice.com.sg/product/colgate-fresh-cool-mint-toothpaste-maximum-cavity-protection-180-g-90088628",
+        "regularPrice": 4.99
+      },
+      {
+        "store": "pandamart JB",
+        "price": 14.99,
+        "quantity": 250,
+        "url": "https://www.foodpanda.my/darkstore/l9dq/pandamart-johor-bharu/product/1377997981"
+      },
+      null
+    ]
+  },
+  {
+    "index": 4,
+    "name": "Barilla Spaghetti No. 5",
+    "category": "Groceries",
+    "chinese": "百味来意大利面5号",
+    "keywords": "pasta",
+    "note": "FairPrice · In-store only",
+    "amount": 500,
+    "unit": "g",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 3.88,
+        "quantity": 500,
+        "url": "https://www.fairprice.com.sg/product/barilla-italian-pasta-spaghetti-no-5-500g-13165420"
+      },
+      {
+        "store": "pandamart JB",
+        "price": 8.4,
+        "quantity": 500,
+        "url": "https://www.foodpanda.my/zh/darkstore/l9dq/pandamart-johor-bharu/product/1634860294"
+      },
+      {
+        "store": "GZ Grocery",
+        "price": 19.9,
+        "quantity": 500,
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=498",
+        "regularPrice": 25
+      }
+    ]
+  },
+  {
+    "index": 5,
+    "name": "Oreo Original Cookies",
+    "category": "Snacks",
+    "chinese": "奥利奥原味饼干",
+    "keywords": "biscuits",
+    "note": "FairPrice · Unavailable online",
+    "amount": 100,
+    "unit": "g",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 2.25,
+        "quantity": 313.5,
+        "label": "11 × 28.5 g",
+        "url": "https://www.fairprice.com.sg/product/oreo-cookie-sandwich-biscuit-original-11-per-pack-13196749"
+      },
+      {
+        "store": "pandamart JB",
+        "price": 16.8,
+        "quantity": 496.8,
+        "label": "18 × 27.6 g",
+        "url": "https://www.foodpanda.my/darkstore/l9dq/pandamart-johor-bharu/product/1618075647"
+      },
+      {
+        "store": "GZ Grocery",
+        "price": 7.5,
+        "quantity": 97,
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=12307"
+      }
+    ]
+  },
+  {
+    "index": 1,
+    "name": "Colgate Triple Action",
+    "category": "Personal care",
+    "chinese": "高露洁三效牙膏",
+    "keywords": "toothpaste mint",
+    "amount": 175,
+    "unit": "g",
+    "offers": [
+      {
+        "store": "FairPrice",
+        "price": 7.4,
+        "quantity": 350,
+        "label": "2 × 175 g",
+        "url": "https://www.fairprice.com.sg/product/colgate-triple-action-toothpaste---original-mint-13164012"
+      },
+      {
+        "store": "Watsons Southkey",
+        "price": 18.89,
+        "quantity": 350,
+        "label": "2 × 175 g",
+        "url": "https://www.foodpanda.my/shop/j5dc/watsons-mid-valley-megamall-southkey"
+      },
+      null
+    ]
+  },
+  {
+    "index": 8,
+    "name": "Skippy Creamy Peanut Butter",
+    "category": "Groceries",
+    "chinese": "四季宝柔滑花生酱",
+    "keywords": "peanut butter spread",
+    "amount": 500,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 6.87,
+        "quantity": 500,
+        "label": "500 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/skippy-peanut-butter-creamy-500g-47440"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 21.95,
+        "quantity": 500,
+        "url": "https://vpm.bites.com.my/products/skippy-peanut-butter-creamy-500g"
+      },
+      {
+        "price": 29.8,
+        "quantity": 510,
+        "label": "510 g",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=735"
+      }
+    ]
+  },
+  {
+    "index": 9,
+    "name": "Heinz Tomato Ketchup",
+    "category": "Groceries",
+    "chinese": "亨氏番茄酱",
+    "keywords": "ketchup tomato sauce",
+    "amount": 567,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 6.8,
+        "quantity": 567,
+        "label": "567 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/heinz-tomato-ketchup-567g-10789607"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 16.49,
+        "quantity": 570,
+        "url": "https://vpm.bites.com.my/products/heinz-squeezable-ketchup-570g",
+        "regularPrice": 19.4
+      },
+      {
+        "price": 28,
+        "quantity": 567,
+        "label": "567 g",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=4689"
+      }
+    ]
+  },
+  {
+    "index": 10,
+    "name": "Heinz Beanz Baked Beans Original",
+    "category": "Groceries",
+    "chinese": "亨氏茄汁焗豆",
+    "keywords": "baked beans canned",
+    "amount": 415,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 2.6,
+        "quantity": 415,
+        "label": "415 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/heinz-beanz-baked-beans-original-415g-13132393"
+      },
+      null,
+      {
+        "price": 12,
+        "quantity": 415,
+        "label": "415 g",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=544"
+      }
+    ]
+  },
+  {
+    "index": 11,
+    "name": "Kikkoman Naturally Brewed Soy Sauce",
+    "category": "Groceries",
+    "chinese": "万字酿造酱油",
+    "keywords": "soy sauce cooking",
+    "amount": 1000,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 6.57,
+        "quantity": 1000,
+        "label": "1 L",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/kikkoman-soy-sauce-1lt-53645"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 27.35,
+        "quantity": 1000,
+        "url": "https://vpm.bites.com.my/products/kikkoman-soy-sauce-1l"
+      },
+      null
+    ]
+  },
+  {
+    "index": 12,
+    "name": "Lee Kum Kee Premium Oyster Sauce",
+    "category": "Groceries",
+    "chinese": "李锦记旧庄蚝油",
+    "keywords": "oyster sauce cooking",
+    "amount": 510,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 7.5,
+        "quantity": 510,
+        "label": "510 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/lee-kum-kee-oyster-sauce-premium-brand-510g-10709152"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 19.6,
+        "quantity": 510,
+        "url": "https://vpm.bites.com.my/products/lkk-premium-oyster-sauce-510g"
+      },
+      null
+    ]
+  },
+  {
+    "index": 13,
+    "name": "Quaker Instant Oatmeal Original",
+    "category": "Groceries",
+    "chinese": "桂格原味即食燕麦片",
+    "keywords": "oats oatmeal breakfast",
+    "amount": 1000,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 7.9,
+        "quantity": 1350,
+        "label": "1.35 kg",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/quaker-oats-oatmeal-instant-1-35kg-13059926"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 15.4,
+        "quantity": 1000,
+        "url": "https://vpm.bites.com.my/products/quaker-instant-oat-1kg"
+      },
+      {
+        "price": 25,
+        "quantity": 1000,
+        "label": "1 kg",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=14004"
+      }
+    ]
+  },
+  {
+    "index": 14,
+    "name": "Kellogg's Corn Flakes Original",
+    "category": "Groceries",
+    "chinese": "家乐氏原味玉米片",
+    "keywords": "cereal breakfast cornflakes",
+    "amount": 500,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 6.7,
+        "quantity": 500,
+        "label": "500 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/kelloggs-cornflakes-jumbo-pack-500g-11042329"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 14.39,
+        "quantity": 500,
+        "url": "https://vpm.bites.com.my/products/kellogg-s-corn-flakes-500g",
+        "regularPrice": 16.05
+      },
+      {
+        "price": 30,
+        "quantity": 340,
+        "label": "340 g",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=14226"
+      }
+    ]
+  },
+  {
+    "index": 15,
+    "name": "Bonne Maman Strawberry Jam",
+    "category": "Groceries",
+    "chinese": "倍乐果草莓果酱",
+    "keywords": "strawberry jam spread",
+    "amount": 370,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 7.25,
+        "quantity": 370,
+        "label": "370 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/bonnemaman-spread-strawberry-370g-12229785"
+      },
+      {
+        "store": "Village Grocer Southkey",
+        "price": 21.59,
+        "quantity": 370,
+        "url": "https://vsk.bites.com.my/products/bonne-maman-strawberry-jam-370g",
+        "regularPrice": 24.7
+      },
+      null
+    ]
+  },
+  {
+    "index": 16,
+    "name": "Filippo Berio Extra Virgin Olive Oil",
+    "category": "Groceries",
+    "chinese": "斐丽百瑞特级初榨橄榄油",
+    "keywords": "olive oil cooking",
+    "amount": 250,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 6.5,
+        "quantity": 250,
+        "label": "250 ml",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/filippo-berio-extra-virgin-olive-oil-original-250ml-12601524"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 26.9,
+        "quantity": 250,
+        "url": "https://vpm.bites.com.my/products/fillipo-berio-extra-virgin-olive-oil-250ml"
+      },
+      null
+    ]
+  },
+  {
+    "index": 17,
+    "name": "Perrier Sparkling Mineral Water",
+    "category": "Drinks",
+    "chinese": "巴黎水原味气泡矿泉水",
+    "keywords": "sparkling water soda",
+    "amount": 330,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 17.25,
+        "quantity": 2500,
+        "label": "10 × 250 ml",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/bcrs-perrier-sparkling-natural-mineral-water-can-10-x-250ml-13281461"
+      },
+      {
+        "store": "Village Grocer Southkey",
+        "price": 34,
+        "quantity": 330,
+        "url": "https://vsk.bites.com.my/products/perrier-mineral-water-330ml"
+      },
+      {
+        "price": 29,
+        "quantity": 1320,
+        "label": "4 × 330 ml",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=1917"
+      }
+    ],
+    "note": "Singapore prices exclude refundable container deposits."
+  },
+  {
+    "index": 18,
+    "name": "Sprite Sparkling Lemon Lime",
+    "category": "Drinks",
+    "chinese": "雪碧柠檬味汽水",
+    "keywords": "sprite soda soft drink",
+    "amount": 320,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 4,
+        "quantity": 1280,
+        "label": "4 × 320 ml",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/bcrs-sprite-sparkling-lemon-lime-can-drink-4-x-320ml-13281338"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 8.1,
+        "quantity": 1280,
+        "url": "https://vpm.bites.com.my/products/sprite-can-4x320ml",
+        "label": "4 × 320 ml"
+      },
+      {
+        "price": 18,
+        "quantity": 1980,
+        "label": "6 × 330 ml",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=9400"
+      }
+    ],
+    "note": "Singapore prices exclude refundable container deposits."
+  },
+  {
+    "index": 19,
+    "name": "Sprite Zero Sugar",
+    "category": "Drinks",
+    "chinese": "零糖雪碧",
+    "keywords": "sprite zero sugar soda",
+    "amount": 320,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 4,
+        "quantity": 1280,
+        "label": "4 × 320 ml",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/bcrs-sprite-sparkling-lemon-lime-can-drink-zero-sugar-4-x-320ml-13281553"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 4.19,
+        "quantity": 1500,
+        "url": "https://vpm.bites.com.my/products/sprite-zero-15l",
+        "regularPrice": 4.5
+      },
+      {
+        "price": 18,
+        "quantity": 1980,
+        "label": "6 × 330 ml",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=14787"
+      }
+    ],
+    "note": "Singapore prices exclude refundable container deposits."
+  },
+  {
+    "index": 20,
+    "name": "Oatly Barista Edition Oat Drink",
+    "category": "Drinks",
+    "chinese": "噢麦力咖啡师燕麦奶",
+    "keywords": "oat milk barista dairy free",
+    "amount": 1000,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 5.5,
+        "quantity": 1000,
+        "label": "1 L",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/oatly-barista-1l-13201062"
+      },
+      null,
+      {
+        "price": 25,
+        "quantity": 1000,
+        "label": "1 L",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=355"
+      }
+    ]
+  },
+  {
+    "index": 21,
+    "name": "Listerine Cool Mint Mouthwash",
+    "category": "Personal care",
+    "chinese": "李施德林冰蓝漱口水",
+    "keywords": "mouthwash oral care mint",
+    "amount": 500,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 10.9,
+        "quantity": 1000,
+        "label": "1 L",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/listerine-mouthwash-cool-mint-1l-13016681"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 27.7,
+        "quantity": 750,
+        "url": "https://vpm.bites.com.my/products/listerine-coolmint-750ml"
+      },
+      {
+        "price": 39,
+        "quantity": 500,
+        "label": "500 ml",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=1094"
+      }
+    ]
+  },
+  {
+    "index": 22,
+    "name": "Listerine Total Care Mouthwash",
+    "category": "Personal care",
+    "chinese": "李施德林全护漱口水",
+    "keywords": "mouthwash oral care",
+    "amount": 500,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 9.9,
+        "quantity": 1000,
+        "label": "1 L",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/listerine-antiseptic-mouthwash-total-care-1lt-13017871"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 51.35,
+        "quantity": 1500,
+        "url": "https://vpm.bites.com.my/products/listerine-total-care-tp-2x750ml",
+        "label": "2 × 750 ml"
+      },
+      {
+        "price": 48,
+        "quantity": 500,
+        "label": "500 ml",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=1961"
+      }
+    ]
+  },
+  {
+    "index": 23,
+    "name": "Dove White Beauty Bar Soap",
+    "category": "Personal care",
+    "chinese": "多芬滋养柔肤香块",
+    "keywords": "soap bar body wash",
+    "amount": 90,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 4.34,
+        "quantity": 270,
+        "label": "3 × 90 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/dove-bar-soap-white-beauty-bar-3s-x-100g-11645330"
+      },
+      null,
+      {
+        "price": 23,
+        "quantity": 270,
+        "label": "3 × 90 g",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=1862"
+      }
+    ]
+  },
+  {
+    "index": 24,
+    "name": "Head & Shoulders Cool Menthol Shampoo",
+    "category": "Personal care",
+    "chinese": "海飞丝怡神冰凉洗发水",
+    "keywords": "shampoo anti dandruff menthol",
+    "amount": 650,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 8,
+        "quantity": 650,
+        "label": "650 ml",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/head-shoulders-shampoo-cool-menthol-720ml-13010508"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 29.99,
+        "quantity": 650,
+        "url": "https://vpm.bites.com.my/products/h-s-shampoo-cool-menthol-650ml",
+        "regularPrice": 31.65
+      },
+      null
+    ]
+  },
+  {
+    "index": 25,
+    "name": "Clorox Bleach Original",
+    "category": "Cleaning",
+    "chinese": "高乐氏原味漂白水",
+    "keywords": "bleach disinfectant laundry",
+    "amount": 1000,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 6.4,
+        "quantity": 4000,
+        "label": "4 L",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/clorox-bleach-regular-4lt-457350"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 16.55,
+        "quantity": 4000,
+        "url": "https://vpm.bites.com.my/products/clorox-bleach-reg-4l"
+      },
+      {
+        "price": 29,
+        "quantity": 1000,
+        "label": "1 L",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=2326"
+      }
+    ]
+  },
+  {
+    "index": 26,
+    "name": "Clorox Bleach Lemon",
+    "category": "Cleaning",
+    "chinese": "高乐氏柠檬味漂白水",
+    "keywords": "bleach lemon disinfectant",
+    "amount": 1000,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 6.4,
+        "quantity": 4000,
+        "label": "4 L",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/clorox-bleach-lemon-4lt-457342"
+      },
+      {
+        "store": "Village Grocer Southkey",
+        "price": 7.89,
+        "quantity": 2000,
+        "url": "https://vsk.bites.com.my/products/clorox-lemon-2l",
+        "regularPrice": 9
+      },
+      {
+        "price": 32,
+        "quantity": 1000,
+        "label": "1 L",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=7967"
+      }
+    ]
+  },
+  {
+    "index": 27,
+    "name": "Finish Dishwasher Power Powder",
+    "category": "Cleaning",
+    "chinese": "亮碟洗碗粉",
+    "keywords": "dishwasher detergent powder",
+    "amount": 1000,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 21.95,
+        "quantity": 1000,
+        "label": "1 kg",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/finish-power-powder-1kg-13057018"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 70.9,
+        "quantity": 1000,
+        "url": "https://vpm.bites.com.my/products/finish-power-powder-1kg"
+      },
+      {
+        "price": 75,
+        "quantity": 1000,
+        "label": "1 kg",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=2327"
+      }
+    ]
+  },
+  {
+    "index": 28,
+    "name": "Dettol Antiseptic Germicide Liquid",
+    "category": "Cleaning",
+    "chinese": "滴露消毒液",
+    "keywords": "antiseptic disinfectant liquid",
+    "amount": 750,
+    "unit": "ml",
+    "offers": [
+      {
+        "price": 13.85,
+        "quantity": 750,
+        "label": "750 ml",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/dettol-antiseptic-germicide-liquid-750ml-57910"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 49.6,
+        "quantity": 750,
+        "url": "https://vpm.bites.com.my/products/dettol-liquid-750ml"
+      },
+      null
+    ]
+  },
+  {
+    "index": 29,
+    "name": "Lotus Biscoff Original Caramelised Biscuits",
+    "category": "Snacks",
+    "chinese": "和情焦糖饼干",
+    "keywords": "biscuits cookies caramelised",
+    "amount": 124,
+    "unit": "g",
+    "offers": [
+      {
+        "price": 2.93,
+        "quantity": 124,
+        "label": "124 g",
+        "store": "FairPrice",
+        "url": "https://www.fairprice.com.sg/product/lotus-biscoff-biscuit-original-caramalised-124g-16-per-pack-11131815"
+      },
+      {
+        "store": "Village Grocer Paradigm Mall",
+        "price": 6.99,
+        "quantity": 124,
+        "url": "https://vpm.bites.com.my/products/lotus-caramelised-biscuits-2sx8-124g",
+        "regularPrice": 7.65
+      },
+      {
+        "price": 15,
+        "quantity": 124,
+        "label": "124 g",
+        "store": "GZ Grocery",
+        "url": "https://www.gzgrocery.cn/index.php?route=product/product&product_id=1506"
+      }
+    ]
+  }
+]

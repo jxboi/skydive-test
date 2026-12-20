@@ -14,8 +14,21 @@ import {
 import "@fontsource-variable/dm-sans";
 import "./style.css";
 import ProductSearch from "./ProductSearch";
-import { markets, currencies, symbols, rates, catalog } from "./catalog";
-const categories = ["All", "Groceries", "Drinks", "Personal care", "Snacks"];
+import {
+  markets,
+  currencies,
+  symbols,
+  rates,
+  catalog as products,
+} from "./catalog";
+const categories = [
+  "All",
+  "Groceries",
+  "Drinks",
+  "Personal care",
+  "Snacks",
+  "Cleaning",
+];
 const orders = ["Default", "Lowest price", "Biggest price gap"];
 const base = import.meta.env.BASE_URL;
 const money = (v, i) =>
@@ -31,6 +44,7 @@ const categoryPaths = [
   "M5 7h14l-1.6 13H6.6L5 7Zm-1 0h16M13 7l1-4 4-1M6 12q3-2 6 0t6 0",
   "M5 11h14v8q0 2-2 2H7q-2 0-2-2zM9 11V7h6v4M12 7V3M8 3h8l3 2M9 16h6",
   "M20.7 13A9 9 0 1 1 11 3a5 5 0 0 0 5 5 5 5 0 0 0 4.7 5ZM8 10h.5m4 3h.5m-4 3h.5m6.5 0h.5",
+  "M5 3h12v4h-5v4l4 4v6H5v-6l4-5V7H5zM17 5h3M15 8l3 3M6 16h9",
 ];
 function CategoryIcon({ i }) {
   return (
@@ -48,7 +62,6 @@ function CategoryIcon({ i }) {
     </svg>
   );
 }
-const products = [0, 2, 3, 7, 6, 4, 5, 1].map((i) => catalog[i]);
 const initial = { query: "", category: 0, market: -1, order: 0 };
 function results({ query, category, market, order }, list) {
   const terms = normal(query.trim()).split(/\s+/);
@@ -64,7 +77,7 @@ function results({ query, category, market, order }, list) {
             p.chinese,
             p.keywords,
             p.size,
-            ...p.offers.map((o) => o.size),
+            ...p.offers.map((o) => o?.size),
           ].join(" "),
         )
           .replace(/\s/g, "")
@@ -340,32 +353,37 @@ function Details({ p, close, currency, ...favourite }) {
           <div className="summary">
             <h2>{p.name}</h2>
             <p>Per {p.size}</p>
-            {p.offers.map((o, i) => (
-              <a
-                key={i}
-                className="offer"
-                href={o.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div>
-                  <strong>{markets[i]}</strong>
-                  <Amount p={p} i={i} currency={currency} />
-                  <ArrowUpRight size={17} />
-                </div>
-                <div
-                  className={"seller " + (stores ? "expanded" : "")}
-                  aria-hidden={!stores}
-                >
-                  <div>
-                    <span>{o.store}</span>
-                    <span>
-                      {money(o.price, i)} · {o.size}
-                    </span>
-                  </div>
-                </div>
-              </a>
-            ))}
+            {p.offers.map(
+              (o, i) =>
+                o && (
+                  <a
+                    key={i}
+                    className="offer"
+                    href={o.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <div>
+                      <strong>{markets[i]}</strong>
+                      <Amount p={p} i={i} currency={currency} />
+                      <ArrowUpRight size={17} />
+                    </div>
+                    <div
+                      className={"seller " + (stores ? "expanded" : "")}
+                      aria-hidden={!stores}
+                    >
+                      <div>
+                        <span>{o.store}</span>
+                        <span>
+                          {money(o.price, i)} · {o.size}
+                          {o.regularPrice &&
+                            ` (was ${money(o.regularPrice, i)})`}
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                ),
+            )}
             <button
               className="showStores"
               aria-expanded={stores}
@@ -378,6 +396,10 @@ function Details({ p, close, currency, ...favourite }) {
             <div className="fold" data-open={stores} inert={!stores}>
               <div>
                 <div className="more">
+                  <small>
+                    19 Dec 2026 snapshot · Prices converted per {p.size}. Check
+                    the store for current prices.
+                  </small>
                   {p.note && <small>{p.note}</small>}
                   <div className="other">
                     <button
@@ -441,6 +463,7 @@ function Shelf({ items, currency, open }) {
               <span className="stage">
                 <span className="box">
                   <img
+                    loading="lazy"
                     src={base + p.index + ".jpg"}
                     alt=""
                     onLoad={(e) => e.currentTarget.classList.add("loaded")}
@@ -455,26 +478,39 @@ function Shelf({ items, currency, open }) {
                 <small>Per {p.size}</small>
               </span>
             </button>
-            {p.offers.map((o, i) => (
-              <a
-                className="price"
-                key={i}
-                href={o.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={
-                  p.name +
-                  ", " +
-                  markets[i] +
-                  ", estimated " +
-                  money(o.sgd * rates[currency], currency) +
-                  (p.best === i ? ", lowest price" : "") +
-                  ", view store"
-                }
-              >
-                <Amount p={p} i={i} currency={currency} />
-              </a>
-            ))}
+            {p.offers.map((o, i) =>
+              !o ? (
+                <span
+                  className="price"
+                  key={i}
+                  title={markets[i] + " · No comparable price"}
+                >
+                  <span aria-hidden="true">—</span>
+                  <span className="visuallyHidden">
+                    {markets[i]} · No comparable price
+                  </span>
+                </span>
+              ) : (
+                <a
+                  className="price"
+                  key={i}
+                  href={o.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={
+                    p.name +
+                    ", " +
+                    markets[i] +
+                    ", estimated " +
+                    money(o.sgd * rates[currency], currency) +
+                    (p.best === i ? ", lowest price" : "") +
+                    ", view store"
+                  }
+                >
+                  <Amount p={p} i={i} currency={currency} />
+                </a>
+              ),
+            )}
           </article>
         ))}
       </div>
@@ -584,7 +620,11 @@ function App() {
       <main>
         <div className="intro">
           <h1 className={only ? "listTitle" : "visuallyHidden"}>
-            {only ? "Favourites" : query ? "Search results" : "Everyday essentials"}
+            {only
+              ? "Favourites"
+              : query
+                ? "Search results"
+                : "Everyday essentials"}
           </h1>
           <div className="cats" role="group" aria-label="Categories">
             {categories.map((c, i) => (
